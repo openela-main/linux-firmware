@@ -4,8 +4,8 @@
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20261026
-Release:	23.5%{?dist}
+Version:	20261111
+Release:	26.1%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL+ and GPLv2+ and MIT and Redistributable, no modification permitted
 URL:		http://www.kernel.org/
@@ -553,7 +553,9 @@ sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-so-a0*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*
 %{_firmwarepath}/iwlwifi-sc-a0-*
+%{_firmwarepath}/iwlwifi-sc2-a0-*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-sc-a0-*
+%{_firmwarepath}/intel/iwlwifi/iwlwifi-sc2-a0-*
 
 %files -n libertas-firmware
 %license LICENSES/LICENCE.Marvell LICENSES/LICENCE.OLPC
@@ -728,10 +730,58 @@ if st and st.type == "directory" then
 end
 
 %changelog
-* Mon Oct 26 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20261026-23.5
-- Update linux-firmware to latest upstream (RHEL-283676)
+* Wed Aug 12 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20261111-26.1
+- Update linux-firmware to latest upstream (RHEL-295637)
   Changes since the last update are noted on items below, copied from
   the git changelog of upstream linux-firmware repository.
+- rtw89: 8852bt: update fw to v0.29.122.3
+- rtw89: 8852b: update fw to v0.29.29.19
+- iwlwifi: add Bz/Sc FW for core24.90-60 release
+- iwlwifi: Add Bz/Fm firmware for core24.90-60 release
+- iwlwifi: Add Hr/Gf firmware for core24.90-60 release
+- iwlwifi: update ty/So/Ma firmwares for core24.90-60 release
+- iwlwifi: Add cc/Qu/QuZ firmwares for core24.90-60 release
+- amd_pmf: Add AMD PMF TA Firmware v4 for 1AH_M80H
+- amd-sof: Add ACP 7.F SOF topology for RT721
+- qcom: Update qdsp6sw firmware for shikra platform
+- amd-sof: Add ACP 7.F SOF topologies
+- amd-sof: Add ACP 7.F SOF firmware
+- cirrus: cs35l63: Firmware for Lenovo laptops with SSID 2369 and 236a
+- cirrus: cs42l45: Add CS42L45 SDCA codec firmware for Lenovo laptops
+- cirrus: cs35l57: Add firmware for Cirrus CS35L57 for a Lenovo laptop
+- cirrus: cs42l45: Update CS42L49 SDCA codec firmware for Dell laptops
+- cirrus: cs35l56: Add firmware for Cirrus CS35L56 family for various Dell laptops
+- WHENCE: Link the Raspberry Pi 5B revD
+- Bluetooth: btusb: Add firmware for Qualcomm multi-subsystem QCC2072
+- cirrus: cs42l45: Add CS42L45 SDCA codec firmware for Dell laptops
+- cirrus: cs35l63: Add firmware for Cirrus CS35L63 for various Dell laptops
+- mediatek: mt8188: update SCP firmware to v2.0.30090
+- Update HPASS firmware for Qualcomm nord platform.
+- qcom: add QUPv3 firmware for eliza
+- realtek: rt1321: Add patch firmware of MCU for VA2
+- iwlwifi: add Sc2/Wh FW for core24.70-99 release
+- iwlwifi: add Sc2/Wh FW for core24.80-41 release
+- iwlwifi: update Sc/Wh FW for core102
+- qcom: Update the ThinkPad T14s G6 CDSP
+- Linux-firmware: Add Dell ISH firmware 582.7822.0 for Intel Nova Lake-H systems.
+- linux-firmware: Update firmware file for Intel Scorpius2 core
+- linux-firmware: Update firmware file for Intel Scorpius2 core
+- intel-ipu6: Add firmware binary for IPU8
+- intel-ipu6: Support IPU 7 and later as well
+- rtw89: 8852c: update fw to v0.27.138.1
+- qcom: update LPAICP firmware for shikra platform
+- ath11k: QCA2066 hw2.1@nfa725: add to WLAN.HSP.1.1.c6-00302-QCAHSPSWPL_V1_V2_SILICONZ_LITE-1
+- ath11k: QCA2066 hw2.1: update board-2.bin
+- qcom: vpu: Update video firmware binary for Kaanapali
+- amdgpu: DMCUB updates for various ASICs
+- mediatek MT7922: update bluetooth firmware to 20261027203403
+- linux-firmware: update firmware for MT7922 WiFi device
+- qcom: update Rubik Pi 3 ADSP firmware
+- qcom: update CDSP firmware for shikra platform
+- xe: Add GSC 108.0.0.1211 for NVL
+- wilc1000: update WILC1000/WILC3000 firmware to v16.5.2
+- copy-firmware: allow partial installations
+- amdgpu: DMCUB updates for DCN42
 - linux-firmware: nxpwifi: add firmware for IW610 WiFi device
 - QCA: Update Bluetooth QCA2066 firmware to 2.1.0-00680
 - WHENCE: fix version string for QCA2066 firmware
@@ -837,14 +887,9 @@ end
 - linux-firmware: Add ISH firmware files for Intel Nova Lake-H/S platforms
 - qcom: add ADSP firmware for eliza platform
 - qcom: update ADSP firmware for hawi platform
-
-* Tue Sep 29 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260929-23.4
-- Update linux-firmware to latest upstream (RHEL-262480)
-  Changes since the last update are noted on items below, copied from
-  the git changelog of upstream linux-firmware repository.
 - QCA: Add QCA2066 Bluetooth firmware hpnv21g.30c
 - QCA: Update Bluetooth QCA2066 firmware to 2.1.0-00653
-- Revert "qcom: update ADSP firmware for qcs615 platform"
+- Revert "qcom: update ADSP firmware for qcs615 platform"q
 - qcom: Add gpu firmwares for Hawi and Maili chipsets
 - qcom: update Rubik Pi 3 ADSP firmware
 - cirrus: cs35l56: Correct firmware instances for 103c8c52 and 103c8c53
@@ -1009,11 +1054,6 @@ end
 - linux-firmware: Update firmware file for Intel BlazarIW core
 - linux-firmware: Update firmware file for Intel BlazarU core
 - linux-firmware: Update firmware file for Intel Scorpius core
-
-* Thu Aug 27 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260827-23.3
-- Update linux-firmware to latest upstream (RHEL-245405)
-  Changes since the last update are noted on items below, copied from
-  the git changelog of upstream linux-firmware repository.
 - qcom/sa8775p: update signature on cdsp1 firmware
 - cirrus: cs35l54: Add Cirrus CS35L54 firmware mappings for an HP laptop
 - linux-firmware: Upload firmware for tas2573 stereo
@@ -1050,6 +1090,11 @@ end
 - qcom: add CDSP firmware for eliza platform
 - qcom: vpu: add Gen2 firmware binary for Eliza
 - ath12k: QCC2072 hw1.0: update to WLAN.COL.1.0.c2-00228-QCACOLSWPL_V1_TO_SILICON-1
+
+* Wed Aug 12 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260812-26
+- Update linux-firmware to latest upstream (RHEL-233692)
+  Changes since the last update are noted on items below, copied from
+  the git changelog of upstream linux-firmware repository.
 - cirrus: cs35l63: Add Cirrus CS35L63 firmware mappings for some Dell laptops
 - amdgpu: update vangogh firmware
 - amdgpu: update VPE 6.1.1 firmware
@@ -1123,12 +1168,7 @@ end
 - xe: Update GUC to v70.72.1 for BMG, LNL, PTL, NVL-S
 - mediatek MT7922: update bluetooth firmware to 20260724143815
 - airoha: update AN7583 NPU firmwares to version 0.5
-
-* Tue Aug 04 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260804-23.2
-- Update linux-firmware to latest upstream (RHEL-214057)
-  Changes since the last update are noted on items below, copied from
-  the git changelog of upstream linux-firmware repository.
-- linux-firmware: Add firmware binary files for new HP project (Messi)
+- linux-firmware: Add firmware for new project
 - qcom: Add gpu firmwares for Eliza chipset
 - cirrus: cs35l57: Add firmware for Cirrus Amps for some Samsung laptops
 - rtw89: 8922d: add fw 0.35.113.2
@@ -1147,15 +1187,15 @@ end
 - linux-firmware: Update firmware file for Intel Scorpius core
 - amdgpu: DMCUB updates for various ASICs
 - amdgpu: DMCUB updates for various ASICs
+Resolves: RHEL-233692
+
+* Wed Jul 22 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260722-25
+- Update linux-firmware to latest upstream (RHEL-154363)
+  Changes since the last update are noted on items below, copied from
+  the git changelog of upstream linux-firmware repository.
 - qcom: add ADSP firmware for hawi platform
 - powervr: add firmware for Imagination Technologies BXM-4-64 GPU
 - qcom: Update DSP firmware for sa8775p platform
-Resolves: RHEL-214057
-
-* Tue Jul 07 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260707-23.1
-- Update linux-firmware to latest upstream (RHEL-188389)
-  Changes since the last update are noted on items below, copied from
-  the git changelog of upstream linux-firmware repository.
 - xe: Release GuC firmware for NVL-S
 - cirrus: cs35l56: Update firmware for the ASUS UX5406SA
 - qcom: vpu: add Gen2 firmware binary for Purwa
@@ -1176,6 +1216,12 @@ Resolves: RHEL-214057
 - linux-firmware: Add firmware for new projects
 - rtw89: 8852a: add TX power track R34
 - linux-firmware: Update AMD SEV firmware
+Resolves: RHEL-154363
+
+* Wed Jun 24 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260624-24
+- Update linux-firmware to latest upstream (RHEL-154363)
+  Changes since the last update are noted on items below, copied from
+  the git changelog of upstream linux-firmware repository.
 - nxp: add firmware for IW61x WiFi device
 - mediatek MT7922: update bluetooth firmware to 20260605203811
 - mediatek MT7925: update bluetooth firmware to 20260605184935
@@ -1215,12 +1261,6 @@ Resolves: RHEL-214057
 - LICENSES: rename Apache-2 to Apache-2.0
 - Move firmware licenses to a LICENSES/ directory
 - qcom: update ADSP firmware for sm8750 platform
-Resolves: RHEL-188389
-
-* Tue Jun 09 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260609-23
-- Update linux-firmware to latest upstream (RHEL-179828)
-  Changes since the last update are noted on items below, copied from
-  the git changelog of upstream linux-firmware repository.
 - QCA: Update Bluetooth WCN6856 firmware 2.1.0-00666 to 2.1.0-00669
 - qcom: Update DSP firmware for qcs8300 platform
 - qcom: Update DSP firmware for sa8775p platform
@@ -1264,6 +1304,12 @@ Resolves: RHEL-188389
 - lt*_fw.bin: move to Lontium subdir
 - qcom: Add cdsp1r.jsn for sa8775p platform
 - amdgpu: rembrandt DMCUB v4.0.74.0
+Resolves: RHEL-154363
+
+* Fri May 08 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260508-23
+- Update linux-firmware to latest upstream (RHEL-154363)
+  Changes since the last update are noted on items below, copied from
+  the git changelog of upstream linux-firmware repository.
 - linux-firmware: Add firmware for Lontium LT9611C
 - xe: Update GUC to v70.65.0 for LNL, BMG, PTL
 - amdgpu: update SMU 14.0.3 kicker firmware
@@ -1441,7 +1487,7 @@ Resolves: RHEL-188389
 - qcom: update ADSP, CDSP firmware for sm8750  platform
 - qcom: update ADSP dtb.mbn for glymur platform
 - qca: Update Bluetooth WCN6750 1.1.3-00105 firmware to 1.1.3-00106
--  QCA: Update Bluetooth WCN6856 firmware 2.1.0-00659 to 2.1.0-00665
+- QCA: Update Bluetooth WCN6856 firmware 2.1.0-00659 to 2.1.0-00665
 - amdgpu: update PSP 13.0.14 firmware
 - amdgpu: update GC 9.4.4 firmware
 - amdgpu: update PSP 13.0.5 firmware
@@ -1556,7 +1602,7 @@ Resolves: RHEL-188389
 - qcom: Update ADSP and add CDSP firmware for qcs6490-radxa-dragon-q6a
 - qcom: Remove ADSP SensorPD json for Radxa Dragon Q6A
 - amdgpu: DMCUB updates for various ASICs
-Resolves: RHEL-179828
+Resolves: RHEL-154363
 
 * Fri Jan 30 2026 Denys Vlasenko <dvlasenk@redhat.com> - 20260130-22
 - Update linux-firmware to latest upstream (RHEL-145527)
